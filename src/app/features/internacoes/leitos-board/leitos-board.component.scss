@@ -1,0 +1,9 @@
+.ala-grupo { margin-bottom: 20px; }
+.ala-grupo h3 { font-size: 14px; color: #475569; margin-bottom: 10px; }
+.leitos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
+.leito-card { border-radius: 10px; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  border: 1px solid #e2e8f0; font-size: 12px; }
+.leito-card .codigo { font-weight: 700; font-size: 14px; }
+.leito-card.disponivel { background: #f0fdf4; border-color: #bbf7d0; color: #16a34a; }
+.leito-card.ocupado { background: #fef2f2; border-color: #fecaca; color: #dc2626; }
+.leito-card.manutencao { background: #fffbeb; border-color: #fde68a; color: #d97706; }

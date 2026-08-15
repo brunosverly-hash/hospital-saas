@@ -1,0 +1,49 @@
+<app-page-header titulo="Relatórios" subtitulo="Indicadores gerenciais do hospital"></app-page-header>
+
+<div class="cards-grid">
+  <mat-card class="indicador">
+    <p class="valor">{{ taxaCancelamento() }}%</p>
+    <p class="label">Taxa de cancelamento de consultas</p>
+  </mat-card>
+  <mat-card class="indicador">
+    <p class="valor">{{ tempoMedioInternacaoDias() }}</p>
+    <p class="label">Tempo médio de internação (dias)</p>
+  </mat-card>
+  <mat-card class="indicador">
+    <p class="valor">{{ internacaoService.ativas().length }}</p>
+    <p class="label">Internações ativas no momento</p>
+  </mat-card>
+</div>
+
+<mat-card class="tabela-card">
+  <h3>Ocupação de leitos por tipo</h3>
+  <div class="bar-row" *ngFor="let item of ocupacaoPorTipo()">
+    <span class="bar-label">{{ item.tipo }}</span>
+    <div class="bar-track"><div class="bar-fill" [style.width.%]="item.pct"></div></div>
+    <span class="bar-valor">{{ item.ocupados }}/{{ item.total }}</span>
+  </div>
+</mat-card>
+
+<mat-card class="tabela-card">
+  <h3>Consultas por médico</h3>
+  <table mat-table [dataSource]="rankingMedicos()" class="mat-elevation-z0">
+    <ng-container matColumnDef="medico">
+      <th mat-header-cell *matHeaderCellDef>Médico</th>
+      <td mat-cell *matCellDef="let r">{{ r.medico }}</td>
+    </ng-container>
+    <ng-container matColumnDef="consultas">
+      <th mat-header-cell *matHeaderCellDef>Total</th>
+      <td mat-cell *matCellDef="let r">{{ r.consultas }}</td>
+    </ng-container>
+    <ng-container matColumnDef="concluidas">
+      <th mat-header-cell *matHeaderCellDef>Concluídas</th>
+      <td mat-cell *matCellDef="let r">{{ r.concluidas }}</td>
+    </ng-container>
+    <ng-container matColumnDef="canceladas">
+      <th mat-header-cell *matHeaderCellDef>Canceladas</th>
+      <td mat-cell *matCellDef="let r">{{ r.canceladas }}</td>
+    </ng-container>
+    <tr mat-header-row *matHeaderRowDef="colunasRanking"></tr>
+    <tr mat-row *matRowDef="let row; columns: colunasRanking"></tr>
+  </table>
+</mat-card>

@@ -1,0 +1,39 @@
+<mat-sidenav-container class="shell-container">
+  <mat-sidenav #sidenav [mode]="isHandset() ? 'over' : 'side'" [opened]="!isHandset()" class="sidenav">
+    <div class="brand">
+      <mat-icon>local_hospital</mat-icon>
+      <span>Hospital SaaS</span>
+    </div>
+    <mat-nav-list>
+      @for (item of itensVisiveis; track item.rota) {
+        <a mat-list-item [routerLink]="item.rota" routerLinkActive="active-link" (click)="fecharSeHandset(sidenav)">
+          <mat-icon matListItemIcon>{{ item.icone }}</mat-icon>
+          <span matListItemTitle>{{ item.label }}</span>
+        </a>
+      }
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar class="toolbar" color="primary">
+      <button mat-icon-button (click)="sidenav.toggle()" *ngIf="isHandset()">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <span class="spacer"></span>
+      <span class="usuario-info">{{ auth.usuario()?.nome }} · {{ papelLabel() }}</span>
+      <button mat-icon-button [matMenuTriggerFor]="menuUsuario">
+        <mat-icon>account_circle</mat-icon>
+      </button>
+      <mat-menu #menuUsuario="matMenu">
+        <button mat-menu-item (click)="sair()">
+          <mat-icon>logout</mat-icon>
+          <span>Sair</span>
+        </button>
+      </mat-menu>
+    </mat-toolbar>
+
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>

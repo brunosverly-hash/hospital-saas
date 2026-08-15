@@ -1,0 +1,11 @@
+<div class="ala-grupo" *ngFor="let grupo of alas()">
+  <h3>{{ grupo.ala }}</h3>
+  <div class="leitos-grid">
+    <div class="leito-card" *ngFor="let leito of grupo.leitos" [class]="leito.status">
+      <mat-icon>bed</mat-icon>
+      <span class="codigo">{{ leito.codigo }}</span>
+      <span class="tipo">{{ leito.tipo }}</span>
+      <span class="status">{{ leito.status === 'disponivel' ? 'Disponível' : leito.status === 'ocupado' ? 'Ocupado' : 'Manutenção' }}</span>
+    </div>
+  </div>
+</div>

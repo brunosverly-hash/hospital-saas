@@ -1,0 +1,54 @@
+<app-page-header titulo="Médicos" subtitulo="Corpo clínico do hospital">
+  <button mat-raised-button color="primary" (click)="novo()">
+    <mat-icon>add</mat-icon> Novo médico
+  </button>
+</app-page-header>
+
+<app-loading-spinner *ngIf="medicoService.loading()" mensagem="Carregando médicos..."></app-loading-spinner>
+
+<app-empty-state
+  *ngIf="!medicoService.loading() && medicoService.items().length === 0"
+  icone="stethoscope"
+  titulo="Nenhum médico cadastrado"
+  mensagem="Cadastre o primeiro médico do corpo clínico."
+></app-empty-state>
+
+<table mat-table [dataSource]="medicoService.items()" class="mat-elevation-z1 tabela" *ngIf="!medicoService.loading() && medicoService.items().length > 0">
+  <ng-container matColumnDef="nome">
+    <th mat-header-cell *matHeaderCellDef>Nome</th>
+    <td mat-cell *matCellDef="let m">{{ m.nome }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="crm">
+    <th mat-header-cell *matHeaderCellDef>CRM</th>
+    <td mat-cell *matCellDef="let m">{{ m.crm }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="especialidade">
+    <th mat-header-cell *matHeaderCellDef>Especialidade</th>
+    <td mat-cell *matCellDef="let m">{{ m.especialidade }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="departamento">
+    <th mat-header-cell *matHeaderCellDef>Departamento</th>
+    <td mat-cell *matCellDef="let m">{{ nomeDepartamento(m.departamentoId) }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="status">
+    <th mat-header-cell *matHeaderCellDef>Status</th>
+    <td mat-cell *matCellDef="let m">
+      <mat-chip [class.ativo]="m.ativo" [class.inativo]="!m.ativo">{{ m.ativo ? 'Ativo' : 'Inativo' }}</mat-chip>
+    </td>
+  </ng-container>
+
+  <ng-container matColumnDef="acoes">
+    <th mat-header-cell *matHeaderCellDef></th>
+    <td mat-cell *matCellDef="let m">
+      <button mat-icon-button matTooltip="Editar" (click)="editar(m)"><mat-icon>edit</mat-icon></button>
+      <button mat-icon-button matTooltip="Excluir" (click)="excluir(m)"><mat-icon>delete</mat-icon></button>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="colunas"></tr>
+  <tr mat-row *matRowDef="let row; columns: colunas"></tr>
+</table>

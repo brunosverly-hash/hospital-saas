@@ -1,0 +1,10 @@
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 20px; }
+.indicador { text-align: center; padding: 20px !important; }
+.indicador .valor { font-size: 28px; font-weight: 700; margin: 0; color: #2563eb; }
+.indicador .label { font-size: 13px; color: #64748b; margin: 6px 0 0; }
+.tabela-card { padding: 16px !important; margin-bottom: 16px; }
+.tabela-card h3 { margin: 0 0 16px; font-size: 15px; color: #1e293b; }
+.bar-row { display: grid; grid-template-columns: 120px 1fr 60px; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 13px; }
+.bar-track { background: #f1f5f9; border-radius: 6px; height: 10px; overflow: hidden; }
+.bar-fill { background: #2563eb; height: 100%; border-radius: 6px; }
+.bar-valor { text-align: right; }

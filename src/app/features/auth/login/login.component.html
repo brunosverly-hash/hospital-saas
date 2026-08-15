@@ -1,0 +1,40 @@
+<div class="login-page">
+  <mat-card class="login-card">
+    <div class="login-brand">
+      <mat-icon>local_hospital</mat-icon>
+      <h1>Hospital SaaS</h1>
+      <p>Gestão hospitalar completa para clínicas e hospitais</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="entrar()">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>E-mail</mat-label>
+        <input matInput formControlName="email" type="email" autocomplete="email" />
+        <mat-icon matSuffix>mail</mat-icon>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Senha</mat-label>
+        <input matInput formControlName="senha" [type]="ocultarSenha ? 'password' : 'text'" autocomplete="current-password" />
+        <button mat-icon-button matSuffix type="button" (click)="ocultarSenha = !ocultarSenha">
+          <mat-icon>{{ ocultarSenha ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+      </mat-form-field>
+
+      <p class="erro" *ngIf="erro">{{ erro }}</p>
+
+      <button mat-raised-button color="primary" class="full-width" type="submit" [disabled]="enviando">
+        {{ enviando ? 'Entrando...' : 'Entrar' }}
+      </button>
+    </form>
+
+    <div class="contas-demo">
+      <p>Contas de demonstração (senha: 123456)</p>
+      <div class="chips">
+        <button type="button" mat-stroked-button *ngFor="let conta of contasDemo" (click)="preencher(conta.email)">
+          {{ conta.papel }}
+        </button>
+      </div>
+    </div>
+  </mat-card>
+</div>

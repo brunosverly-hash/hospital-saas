@@ -1,0 +1,13 @@
+.shell-container { height: 100vh; }
+.sidenav { width: 260px; display: flex; flex-direction: column; }
+.brand { display: flex; align-items: center; gap: 10px; padding: 20px 16px; font-weight: 700; font-size: 18px; color: #1e3a8a; }
+.brand mat-icon { color: #2563eb; }
+.active-link { background: #eff6ff; color: #2563eb; }
+.toolbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; }
+.spacer { flex: 1 1 auto; }
+.usuario-info { font-size: 14px; margin-right: 8px; }
+.content { padding: 20px; max-width: 1200px; margin: 0 auto; }
+@media (max-width: 599px) {
+  .content { padding: 12px; }
+  .usuario-info { display: none; }
+}

@@ -1,0 +1,97 @@
+<app-page-header titulo="Internações e Leitos" subtitulo="Controle de internações ativas e ocupação de leitos">
+  <button mat-raised-button color="primary" (click)="abrirForm()" *ngIf="!mostrarForm">
+    <mat-icon>add</mat-icon> Nova internação
+  </button>
+</app-page-header>
+
+<div class="form-internacao" *ngIf="mostrarForm">
+  <form [formGroup]="form" (ngSubmit)="internar()" class="form-grid">
+    <mat-form-field appearance="outline">
+      <mat-label>Paciente</mat-label>
+      <mat-select formControlName="pacienteId">
+        <mat-option *ngFor="let p of pacienteService.items()" [value]="p.id">{{ p.nome }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Leito disponível</mat-label>
+      <mat-select formControlName="leitoId">
+        <mat-option *ngFor="let l of leitoService.disponiveis()" [value]="l.id">{{ l.codigo }} · {{ l.ala }} ({{ l.tipo }})</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Médico responsável</mat-label>
+      <mat-select formControlName="medicoResponsavelId">
+        <mat-option *ngFor="let m of medicoService.items()" [value]="m.id">{{ m.nome }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Diagnóstico</mat-label>
+      <input matInput formControlName="diagnostico" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Observações</mat-label>
+      <textarea matInput rows="2" formControlName="observacoes"></textarea>
+    </mat-form-field>
+
+    <p class="erro full" *ngIf="erro">{{ erro }}</p>
+
+    <div class="full acoes-form">
+      <button mat-button type="button" (click)="mostrarForm = false">Cancelar</button>
+      <button mat-raised-button color="primary" type="submit">Internar</button>
+    </div>
+  </form>
+</div>
+
+<mat-tab-group>
+  <mat-tab label="Internações ativas">
+    <div class="tab-content">
+      <app-empty-state
+        *ngIf="internacaoService.ativas().length === 0"
+        icone="bed"
+        titulo="Nenhuma internação ativa"
+        mensagem="Registre uma nova internação quando necessário."
+      ></app-empty-state>
+
+      <table mat-table [dataSource]="internacaoService.ativas()" class="mat-elevation-z1 tabela" *ngIf="internacaoService.ativas().length > 0">
+        <ng-container matColumnDef="paciente">
+          <th mat-header-cell *matHeaderCellDef>Paciente</th>
+          <td mat-cell *matCellDef="let i">{{ nomePaciente(i.pacienteId) }}</td>
+        </ng-container>
+        <ng-container matColumnDef="leito">
+          <th mat-header-cell *matHeaderCellDef>Leito</th>
+          <td mat-cell *matCellDef="let i">{{ codigoLeito(i.leitoId) }}</td>
+        </ng-container>
+        <ng-container matColumnDef="medico">
+          <th mat-header-cell *matHeaderCellDef>Médico</th>
+          <td mat-cell *matCellDef="let i">{{ nomeMedico(i.medicoResponsavelId) }}</td>
+        </ng-container>
+        <ng-container matColumnDef="entrada">
+          <th mat-header-cell *matHeaderCellDef>Entrada</th>
+          <td mat-cell *matCellDef="let i">{{ i.dataEntrada | date: 'dd/MM/yyyy HH:mm' }}</td>
+        </ng-container>
+        <ng-container matColumnDef="diagnostico">
+          <th mat-header-cell *matHeaderCellDef>Diagnóstico</th>
+          <td mat-cell *matCellDef="let i">{{ i.diagnostico }}</td>
+        </ng-container>
+        <ng-container matColumnDef="acoes">
+          <th mat-header-cell *matHeaderCellDef></th>
+          <td mat-cell *matCellDef="let i">
+            <button mat-button color="primary" (click)="darAlta(i)">Dar alta</button>
+          </td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="colunas"></tr>
+        <tr mat-row *matRowDef="let row; columns: colunas"></tr>
+      </table>
+    </div>
+  </mat-tab>
+
+  <mat-tab label="Mapa de leitos">
+    <div class="tab-content">
+      <app-leitos-board></app-leitos-board>
+    </div>
+  </mat-tab>
+</mat-tab-group>

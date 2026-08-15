@@ -1,0 +1,70 @@
+<app-page-header titulo="Dashboard" [subtitulo]="'Bem-vindo(a), ' + (auth.usuario()?.nome ?? '')"></app-page-header>
+
+<app-loading-spinner *ngIf="carregando()" mensagem="Carregando indicadores..."></app-loading-spinner>
+
+<div *ngIf="!carregando()">
+  <div class="cards-grid">
+    <mat-card class="kpi-card">
+      <mat-icon class="kpi-icon blue">people</mat-icon>
+      <div>
+        <p class="kpi-valor">{{ pacienteService.items().length }}</p>
+        <p class="kpi-label">Pacientes cadastrados</p>
+      </div>
+    </mat-card>
+
+    <mat-card class="kpi-card">
+      <mat-icon class="kpi-icon green">event_available</mat-icon>
+      <div>
+        <p class="kpi-valor">{{ consultasHoje().length }}</p>
+        <p class="kpi-label">Consultas hoje</p>
+      </div>
+    </mat-card>
+
+    <mat-card class="kpi-card">
+      <mat-icon class="kpi-icon purple">bed</mat-icon>
+      <div>
+        <p class="kpi-valor">{{ internacoesAtivas().length }}</p>
+        <p class="kpi-label">Internações ativas</p>
+      </div>
+    </mat-card>
+
+    <mat-card class="kpi-card">
+      <mat-icon class="kpi-icon orange">monitor_heart</mat-icon>
+      <div>
+        <p class="kpi-valor">{{ taxaOcupacao() }}%</p>
+        <p class="kpi-label">Ocupação de leitos ({{ leitosOcupados() }}/{{ totalLeitos() }})</p>
+      </div>
+    </mat-card>
+  </div>
+
+  <div class="charts-grid">
+    <mat-card class="chart-card">
+      <h3>Consultas por status</h3>
+      <div class="bar-chart" *ngIf="consultaService.items().length > 0; else semConsultas">
+        <div class="bar-row" *ngFor="let item of consultasPorStatus()">
+          <span class="bar-label">{{ statusLabel(item.status) }}</span>
+          <div class="bar-track">
+            <div class="bar-fill" [style.width.%]="item.pct"></div>
+          </div>
+          <span class="bar-valor">{{ item.qtd }}</span>
+        </div>
+      </div>
+      <ng-template #semConsultas>
+        <p class="sem-dados">Nenhuma consulta agendada ainda.</p>
+      </ng-template>
+    </mat-card>
+
+    <mat-card class="chart-card">
+      <h3>Médicos por especialidade</h3>
+      <div class="bar-chart">
+        <div class="bar-row" *ngFor="let item of medicosPorEspecialidade()">
+          <span class="bar-label">{{ item.especialidade }}</span>
+          <div class="bar-track">
+            <div class="bar-fill roxo" [style.width.%]="item.pct"></div>
+          </div>
+          <span class="bar-valor">{{ item.qtd }}</span>
+        </div>
+      </div>
+    </mat-card>
+  </div>
+</div>
